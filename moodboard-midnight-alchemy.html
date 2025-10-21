@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream Work - Midnight Alchemy Mood Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #0a0e14;
+            color: #ffffff;
+            padding: 40px 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4));
+            border-radius: 20px;
+            border: 1px solid rgba(91, 206, 189, 0.2);
+        }
+        
+        .header h1 {
+            font-size: 56px;
+            font-weight: 200;
+            letter-spacing: 8px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #5BCEBD, #D4AF37, #5BCEBD);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-transform: uppercase;
+        }
+        
+        .header h2 {
+            font-size: 28px;
+            font-weight: 300;
+            color: #5BCEBD;
+            margin-bottom: 20px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            color: #94b8c4;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #D4AF37;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            border-bottom: 2px solid rgba(91, 206, 189, 0.3);
+            padding-bottom: 15px;
+        }
+        
+        /* Color Palette */
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .color-card {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease;
+        }
+        
+        .color-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .color-swatch {
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+        
+        .color-info {
+            padding: 20px;
+            background: #142e36;
+        }
+        
+        .color-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #5BCEBD;
+        }
+        
+        .color-hex {
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #94b8c4;
+            margin-bottom: 8px;
+        }
+        
+        .color-usage {
+            font-size: 13px;
+            color: #6b8894;
+            line-height: 1.5;
+        }
+        
+        /* Logo Concepts */
+        .logo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .logo-card {
+            background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4));
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(91, 206, 189, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .logo-display {
+            width: 100%;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #0a0e14;
+            border-radius: 12px;
+            border: 1px solid rgba(91, 206, 189, 0.1);
+        }
+        
+        .logo-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #D4AF37;
+            text-align: center;
+        }
+        
+        .logo-description {
+            font-size: 14px;
+            color: #94b8c4;
+            text-align: center;
+            line-height: 1.6;
+        }
+        
+        /* App Icon Concepts */
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .icon-card {
+            background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4));
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(91, 206, 189, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .icon-display {
+            width: 150px;
+            height: 150px;
+            border-radius: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 64px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+        
+        .icon-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #5BCEBD;
+            text-align: center;
+        }
+        
+        /* Typography */
+        .type-sample {
+            background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4));
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(91, 206, 189, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .type-heading {
+            font-size: 48px;
+            font-weight: 200;
+            color: #5BCEBD;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .type-subheading {
+            font-size: 24px;
+            font-weight: 400;
+            color: #D4AF37;
+            margin-bottom: 20px;
+        }
+        
+        .type-body {
+            font-size: 16px;
+            color: #94b8c4;
+            line-height: 1.8;
+            max-width: 600px;
+        }
+        
+        /* Visual Elements */
+        .elements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .element-card {
+            background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4));
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(91, 206, 189, 0.2);
+            text-align: center;
+        }
+        
+        .element-visual {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 72px;
+        }
+        
+        .element-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #D4AF37;
+            margin-bottom: 10px;
+        }
+        
+        .element-desc {
+            font-size: 13px;
+            color: #94b8c4;
+            line-height: 1.6;
+        }
+        
+        /* Dream Work Logo SVG */
+        .dreamwork-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .logo-symbol {
+            width: 60px;
+            height: 60px;
+            position: relative;
+        }
+        
+        .logo-text {
+            font-size: 36px;
+            font-weight: 200;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #5BCEBD, #D4AF37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Psyche-Tech Logo */
+        .psychetech-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .psyche-symbol {
+            width: 70px;
+            height: 70px;
+        }
+        
+        .psyche-text {
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #5BCEBD;
+        }
+        
+        .psyche-subtext {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #D4AF37;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Midnight Alchemy</h1>
+            <h2>Dream Work Brand Direction</h2>
+            <p>A sophisticated palette that evokes the depths of the unconscious mind, combining the mystical teal of deep water and dreams with the transformative gold of psychological insight. This direction avoids AI purple entirely, creating a unique and ownable brand identity rooted in Jungian depth psychology.</p>
+        </div>
+        
+        <!-- Color Palette -->
+        <div class="section">
+            <h3 class="section-title">Color Palette</h3>
+            <div class="color-grid">
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #5BCEBD, #3BA59A);">🌊</div>
+                    <div class="color-info">
+                        <div class="color-name">Teal Dream</div>
+                        <div class="color-hex">#5BCEBD</div>
+                        <div class="color-usage">Primary brand color. Use for key UI elements, CTAs, and brand moments. Represents the subconscious, water, and flow states.</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #D4AF37, #BF9B30);">✨</div>
+                    <div class="color-info">
+                        <div class="color-name">Alchemical Gold</div>
+                        <div class="color-hex">#D4AF37</div>
+                        <div class="color-usage">Secondary accent. For highlights, achievements, insights, and "aha" moments. Represents transformation and wisdom.</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #1B3A4B, #142E36);">🌑</div>
+                    <div class="color-info">
+                        <div class="color-name">Deep Indigo</div>
+                        <div class="color-hex">#1B3A4B</div>
+                        <div class="color-usage">Dark surfaces, cards, elevated elements. Richer than pure black, adds depth and sophistication.</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #0A0E14, #000000);">⬛</div>
+                    <div class="color-info">
+                        <div class="color-name">Void Black</div>
+                        <div class="color-hex">#0A0E14</div>
+                        <div class="color-usage">Primary background. Deep, pure, represents the unconscious void and night sky.</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #94B8C4, #6B8894);">💨</div>
+                    <div class="color-info">
+                        <div class="color-name">Mist Gray</div>
+                        <div class="color-hex">#94B8C4</div>
+                        <div class="color-usage">Secondary text, subtle elements. Like morning mist - mysterious but readable.</div>
+                    </div>
+                </div>
+                
+                <div class="color-card">
+                    <div class="color-swatch" style="background: linear-gradient(135deg, #FF6B6B, #EE5A52);">🔴</div>
+                    <div class="color-info">
+                        <div class="color-name">Shadow Red</div>
+                        <div class="color-hex">#FF6B6B</div>
+                        <div class="color-usage">For nightmares, warnings, and shadow work. The psychological shadow made visible.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Logo Concepts -->
+        <div class="section">
+            <h3 class="section-title">Logo Concepts - Dream Work</h3>
+            <div class="logo-grid">
+                <div class="logo-card">
+                    <div class="logo-display">
+                        <svg width="280" height="80" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Stylized eye/portal symbol -->
+                            <ellipse cx="40" cy="40" rx="35" ry="22" fill="none" stroke="url(#gradient1)" stroke-width="2"/>
+                            <circle cx="40" cy="40" r="12" fill="url(#gradient1)"/>
+                            <circle cx="40" cy="40" r="6" fill="#D4AF37"/>
+                            
+                            <!-- Dream Work text -->
+                            <text x="90" y="45" font-family="Arial, sans-serif" font-size="28" font-weight="200" letter-spacing="3" fill="url(#gradient1)">DREAM</text>
+                            <text x="90" y="68" font-family="Arial, sans-serif" font-size="24" font-weight="300" letter-spacing="2" fill="#D4AF37">WORK</text>
+                            
+                            <defs>
+                                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#5BCEBD;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#3BA59A;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-title">The Portal</div>
+                    <div class="logo-description">An eye that's also a portal to the unconscious. Represents observation, insight, and the gateway between waking and dreaming.</div>
+                </div>
+                
+                <div class="logo-card">
+                    <div class="logo-display">
+                        <svg width="280" height="80" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Ouroboros/infinity symbol with moon -->
+                            <path d="M 20 40 Q 30 20, 40 30 Q 50 40, 60 30 Q 70 20, 80 40 Q 70 60, 60 50 Q 50 40, 40 50 Q 30 60, 20 40" 
+                                  fill="none" stroke="url(#gradient2)" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="50" cy="40" r="8" fill="#D4AF37"/>
+                            <path d="M 54 36 Q 58 40, 54 44" fill="none" stroke="#0A0E14" stroke-width="2"/>
+                            
+                            <!-- Text -->
+                            <text x="100" y="45" font-family="Arial, sans-serif" font-size="28" font-weight="200" letter-spacing="3" fill="url(#gradient2)">DREAM</text>
+                            <text x="100" y="68" font-family="Arial, sans-serif" font-size="24" font-weight="300" letter-spacing="2" fill="#D4AF37">WORK</text>
+                            
+                            <defs>
+                                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#5BCEBD;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#3BA59A;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-title">The Eternal Loop</div>
+                    <div class="logo-description">Infinity symbol representing the cyclical nature of dreams and psychological work. The crescent moon at center grounds it in dream territory.</div>
+                </div>
+                
+                <div class="logo-card">
+                    <div class="logo-display">
+                        <svg width="280" height="80" viewBox="0 0 280 80" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Geometric mandala/flower -->
+                            <circle cx="40" cy="40" r="30" fill="none" stroke="url(#gradient3)" stroke-width="1.5"/>
+                            <circle cx="40" cy="40" r="20" fill="none" stroke="#D4AF37" stroke-width="1.5"/>
+                            <circle cx="40" cy="40" r="10" fill="url(#gradient3)"/>
+                            
+                            <!-- Petals -->
+                            <circle cx="40" cy="15" r="8" fill="none" stroke="url(#gradient3)" stroke-width="1.5"/>
+                            <circle cx="40" cy="65" r="8" fill="none" stroke="url(#gradient3)" stroke-width="1.5"/>
+                            <circle cx="15" cy="40" r="8" fill="none" stroke="url(#gradient3)" stroke-width="1.5"/>
+                            <circle cx="65" cy="40" r="8" fill="none" stroke="url(#gradient3)" stroke-width="1.5"/>
+                            
+                            <!-- Text -->
+                            <text x="90" y="45" font-family="Arial, sans-serif" font-size="28" font-weight="200" letter-spacing="3" fill="url(#gradient3)">DREAM</text>
+                            <text x="90" y="68" font-family="Arial, sans-serif" font-size="24" font-weight="300" letter-spacing="2" fill="#D4AF37">WORK</text>
+                            
+                            <defs>
+                                <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#5BCEBD;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#3BA59A;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-title">The Mandala</div>
+                    <div class="logo-description">Jung's mandala as symbol of the self. Represents wholeness, integration, and the journey toward individuation.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Psyche-Tech Logo -->
+        <div class="section">
+            <h3 class="section-title">Logo Concepts - Psyche-Tech, LLC</h3>
+            <div class="logo-grid">
+                <div class="logo-card">
+                    <div class="logo-display">
+                        <svg width="200" height="100" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Butterfly/Psyche symbol -->
+                            <path d="M 100 50 Q 85 35, 75 40 Q 65 45, 70 55 Q 75 65, 85 60 Q 95 55, 100 50" 
+                                  fill="url(#grad-psyche)" stroke="#5BCEBD" stroke-width="1.5"/>
+                            <path d="M 100 50 Q 115 35, 125 40 Q 135 45, 130 55 Q 125 65, 115 60 Q 105 55, 100 50" 
+                                  fill="url(#grad-psyche)" stroke="#5BCEBD" stroke-width="1.5"/>
+                            <line x1="100" y1="30" x2="100" y2="70" stroke="#D4AF37" stroke-width="2"/>
+                            <circle cx="100" cy="30" r="3" fill="#D4AF37"/>
+                            <circle cx="100" cy="70" r="3" fill="#D4AF37"/>
+                            
+                            <!-- Text -->
+                            <text x="100" y="88" font-family="Arial, sans-serif" font-size="16" font-weight="300" letter-spacing="2" fill="#5BCEBD" text-anchor="middle">PSYCHE-TECH</text>
+                            
+                            <defs>
+                                <linearGradient id="grad-psyche" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#5BCEBD;stop-opacity:0.6" />
+                                    <stop offset="100%" style="stop-color:#1B3A4B;stop-opacity:0.8" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-title">Psyche's Wings</div>
+                    <div class="logo-description">Butterfly wings representing Psyche (Greek: soul). Elegant, minimal, speaks to transformation and the soul's journey.</div>
+                </div>
+                
+                <div class="logo-card">
+                    <div class="logo-display">
+                        <svg width="200" height="100" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Stylized Psi symbol -->
+                            <path d="M 85 35 Q 85 55, 95 60 L 95 70" stroke="#5BCEBD" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <path d="M 115 35 Q 115 55, 105 60 L 105 70" stroke="#5BCEBD" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <line x1="100" y1="60" x2="100" y2="70" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+                            
+                            <!-- Circuit traces -->
+                            <path d="M 75 40 L 70 40 L 70 45" stroke="#5BCEBD" stroke-width="1" fill="none" opacity="0.5"/>
+                            <path d="M 125 40 L 130 40 L 130 45" stroke="#5BCEBD" stroke-width="1" fill="none" opacity="0.5"/>
+                            <circle cx="70" cy="47" r="2" fill="#D4AF37" opacity="0.7"/>
+                            <circle cx="130" cy="47" r="2" fill="#D4AF37" opacity="0.7"/>
+                            
+                            <!-- Text -->
+                            <text x="100" y="88" font-family="Arial, sans-serif" font-size="16" font-weight="300" letter-spacing="2" fill="#5BCEBD" text-anchor="middle">PSYCHE-TECH</text>
+                            
+                        </svg>
+                    </div>
+                    <div class="logo-title">Psi Circuit</div>
+                    <div class="logo-description">Greek Psi (Ψ) symbol for psychology, integrated with tech circuit elements. Bridges ancient wisdom and modern technology.</div>
+                </div>
+                
+                <div class="logo-card">
+                    <div class="logo-display">
+                        <svg width="200" height="100" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Hexagonal badge -->
+                            <polygon points="100,30 120,40 120,60 100,70 80,60 80,40" 
+                                     fill="none" stroke="url(#grad-hex)" stroke-width="2"/>
+                            <polygon points="100,37 115,44 115,56 100,63 85,56 85,44" 
+                                     fill="url(#grad-hex-fill)" stroke="#D4AF37" stroke-width="1"/>
+                            
+                            <!-- P+T monogram -->
+                            <text x="100" y="58" font-family="Arial, sans-serif" font-size="20" font-weight="600" fill="#0A0E14" text-anchor="middle">PT</text>
+                            
+                            <!-- Text -->
+                            <text x="100" y="88" font-family="Arial, sans-serif" font-size="16" font-weight="300" letter-spacing="2" fill="#5BCEBD" text-anchor="middle">PSYCHE-TECH</text>
+                            
+                            <defs>
+                                <linearGradient id="grad-hex" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#5BCEBD;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#D4AF37;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="grad-hex-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#5BCEBD;stop-opacity:0.9" />
+                                    <stop offset="100%" style="stop-color:#D4AF37;stop-opacity:0.9" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <div class="logo-title">Tech Badge</div>
+                    <div class="logo-description">Professional hexagonal badge with PT monogram. Clean, corporate-ready, works well for LLC branding.</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- App Icon Concepts -->
+        <div class="section">
+            <h3 class="section-title">App Icon Concepts</h3>
+            <div class="icon-grid">
+                <div class="icon-card">
+                    <div class="icon-display" style="background: linear-gradient(135deg, #5BCEBD, #1B3A4B);">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="40" cy="40" rx="30" ry="18" fill="none" stroke="#D4AF37" stroke-width="3"/>
+                            <circle cx="40" cy="40" r="10" fill="#D4AF37"/>
+                            <circle cx="40" cy="40" r="5" fill="#0A0E14"/>
+                        </svg>
+                    </div>
+                    <div class="icon-name">Portal Eye</div>
+                </div>
+                
+                <div class="icon-card">
+                    <div class="icon-display" style="background: linear-gradient(135deg, #1B3A4B, #0A0E14);">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 40 50 Q 35 35, 45 35 Q 55 35, 50 50 Q 45 65, 40 50" 
+                                  fill="none" stroke="#5BCEBD" stroke-width="4" stroke-linecap="round"/>
+                            <circle cx="40" cy="40" r="8" fill="#D4AF37"/>
+                        </svg>
+                    </div>
+                    <div class="icon-name">Ouroboros Moon</div>
+                </div>
+                
+                <div class="icon-card">
+                    <div class="icon-display" style="background: linear-gradient(135deg, #5BCEBD, #3BA59A);">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="40" cy="40" r="25" fill="none" stroke="#D4AF37" stroke-width="2"/>
+                            <circle cx="40" cy="40" r="18" fill="none" stroke="#0A0E14" stroke-width="1.5"/>
+                            <circle cx="40" cy="40" r="10" fill="#D4AF37"/>
+                            <circle cx="40" cy="20" r="6" fill="none" stroke="#0A0E14" stroke-width="1.5"/>
+                            <circle cx="40" cy="60" r="6" fill="none" stroke="#0A0E14" stroke-width="1.5"/>
+                            <circle cx="20" cy="40" r="6" fill="none" stroke="#0A0E14" stroke-width="1.5"/>
+                            <circle cx="60" cy="40" r="6" fill="none" stroke="#0A0E14" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="icon-name">Mandala Center</div>
+                </div>
+                
+                <div class="icon-card">
+                    <div class="icon-display" style="background: radial-gradient(circle, #1B3A4B, #0A0E14);">
+                        <svg width="80" height="80" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 50 30 A 15 15 0 1 1 50 50" fill="none" stroke="#5BCEBD" stroke-width="6" stroke-linecap="round"/>
+                            <path d="M 54 40 Q 58 40, 58 36" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="icon-name">Crescent Glow</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Typography -->
+        <div class="section">
+            <h3 class="section-title">Typography System</h3>
+            <div class="type-sample">
+                <div class="type-heading">Dream Journal</div>
+                <div class="type-subheading">Your personal collection of dreams</div>
+                <div class="type-body">The integration of the shadow represents one of the most challenging aspects of psychological development. Through dream analysis and conscious reflection, we illuminate the hidden parts of ourselves.</div>
+            </div>
+            <div style="background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4)); border-radius: 20px; padding: 30px; border: 1px solid rgba(91, 206, 189, 0.2);">
+                <p style="color: #94b8c4; font-size: 14px; line-height: 1.8; margin-bottom: 15px;">
+                    <strong style="color: #D4AF37;">Primary Font:</strong> SF Pro Display / System Font (iOS)<br>
+                    <strong style="color: #D4AF37;">Weights:</strong> Light (200) for large headings, Regular (400) for body, Semibold (600) for emphasis<br>
+                    <strong style="color: #D4AF37;">Tracking:</strong> Generous letter-spacing (2-4px) for headers to create elegant, spacious feel
+                </p>
+            </div>
+        </div>
+        
+        <!-- Visual Elements -->
+        <div class="section">
+            <h3 class="section-title">Custom Icon System</h3>
+            <div class="elements-grid">
+                <div class="element-card">
+                    <div class="element-visual">
+                        <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 36 20 Q 28 28, 28 36 Q 28 44, 36 52 Q 44 44, 44 36 Q 44 28, 36 20" 
+                                  fill="none" stroke="#5BCEBD" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="36" cy="36" r="6" fill="#D4AF37"/>
+                        </svg>
+                    </div>
+                    <div class="element-name">Consciousness</div>
+                    <div class="element-desc">For conscious/lucid dream markers</div>
+                </div>
+                
+                <div class="element-card">
+                    <div class="element-visual">
+                        <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M 25 40 L 30 35 L 35 40 L 40 30 L 45 35 L 50 30" 
+                                  fill="none" stroke="#5BCEBD" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="20" y1="50" x2="55" y2="50" stroke="#94B8C4" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="element-name">Patterns</div>
+                    <div class="element-desc">For recurring themes/analysis</div>
+                </div>
+                
+                <div class="element-card">
+                    <div class="element-visual">
+                        <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="36" cy="32" r="15" fill="none" stroke="#5BCEBD" stroke-width="3"/>
+                            <path d="M 28 45 Q 36 50, 44 45" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="31" cy="30" r="2" fill="#D4AF37"/>
+                            <circle cx="41" cy="30" r="2" fill="#D4AF37"/>
+                        </svg>
+                    </div>
+                    <div class="element-name">Oneiros</div>
+                    <div class="element-desc">Avatar/AI guide icon</div>
+                </div>
+                
+                <div class="element-card">
+                    <div class="element-visual">
+                        <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="26" y="24" width="20" height="26" rx="2" fill="none" stroke="#5BCEBD" stroke-width="3"/>
+                            <line x1="31" y1="30" x2="41" y2="30" stroke="#94B8C4" stroke-width="2"/>
+                            <line x1="31" y1="36" x2="41" y2="36" stroke="#94B8C4" stroke-width="2"/>
+                            <line x1="31" y1="42" x2="38" y2="42" stroke="#94B8C4" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="element-name">Journal Entry</div>
+                    <div class="element-desc">For journal/documentation</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Design Principles -->
+        <div class="section">
+            <h3 class="section-title">Design Principles</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4)); border-radius: 20px; padding: 30px; border: 1px solid rgba(91, 206, 189, 0.2);">
+                    <h4 style="color: #D4AF37; font-size: 20px; margin-bottom: 15px;">Depth Without Darkness</h4>
+                    <p style="color: #94b8c4; font-size: 14px; line-height: 1.7;">Use rich, deep colors that feel mysterious and contemplative without being oppressive. Teal adds light and water-like fluidity to balance the darkness.</p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4)); border-radius: 20px; padding: 30px; border: 1px solid rgba(91, 206, 189, 0.2);">
+                    <h4 style="color: #D4AF37; font-size: 20px; margin-bottom: 15px;">Geometric Mysticism</h4>
+                    <p style="color: #94b8c4; font-size: 14px; line-height: 1.7;">Blend sacred geometry with modern minimalism. Circles, mandalas, and flowing forms represent wholeness and the psyche's structure.</p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4)); border-radius: 20px; padding: 30px; border: 1px solid rgba(91, 206, 189, 0.2);">
+                    <h4 style="color: #D4AF37; font-size: 20px; margin-bottom: 15px;">Gold as Insight</h4>
+                    <p style="color: #94b8c4; font-size: 14px; line-height: 1.7;">Reserve gold for moments of transformation, achievement, and psychological breakthrough. It's the alchemical process made visual.</p>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, rgba(20, 46, 54, 0.6), rgba(15, 32, 39, 0.4)); border-radius: 20px; padding: 30px; border: 1px solid rgba(91, 206, 189, 0.2);">
+                    <h4 style="color: #D4AF37; font-size: 20px; margin-bottom: 15px;">Breathable Space</h4>
+                    <p style="color: #94b8c4; font-size: 14px; line-height: 1.7;">Generous padding, wide letter-spacing, and ample whitespace. Dreams need room to breathe and expand.</p>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</body>
+</html>
